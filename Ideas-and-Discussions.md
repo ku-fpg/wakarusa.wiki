@@ -1,6 +1,7 @@
 Example:
 
 ````
+acc := 0;
 while(i != 0) {
  acc := acc + i;
  i := i - 1;
