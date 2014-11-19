@@ -10,7 +10,7 @@ Flash the LED:
     do t <- time
        gpo "o0" (odd (round t) :: Int)
 
-Boolean and two signals:
+Boolean `and` two signals:
 
     do i0 <- gpi "i0"
        i1 <- gpi "i1"
