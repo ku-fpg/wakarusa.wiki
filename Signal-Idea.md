@@ -16,5 +16,12 @@ Boolean `and` two signals:
        i1 <- gpi "i1"
        gpo "o0" (i0 && i1)
 
+RS232 Tx:
+
+    rs232_tx :: Event Int8 -> Signal Bool
+    rs232_tx c = do
+
+
+
 
 
