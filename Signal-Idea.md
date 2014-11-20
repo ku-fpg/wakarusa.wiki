@@ -18,10 +18,14 @@ Boolean `and` two signals:
 
 Debounce:
 
+
+    delay :: Delay -> Expr a -> Signal (Expr a)
+    mfix :: (a -> Signal a) -> Signal a
+
     debounce :: Bool -> Signal Bool
     debounce inp = do
-        old <- delay 0.1 inp
-        st  <- epsilon out
+        old <- delay 0.1 inp  -- value a moment ago
+        st  <- epsilon out    -- previous value
         out <- if st /= inp
                then 
         return (...)
