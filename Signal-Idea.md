@@ -18,7 +18,8 @@ Boolean `and` two signals:
 
 Debounce:
 
-      
+    debounce :: Bool -> Signal Bool
+    debounce inp = inp  
 
 RS232 Tx:
 
