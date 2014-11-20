@@ -21,6 +21,9 @@ Debounce:
     debounce :: Bool -> Signal Bool
     debounce inp = do
         old <- delay 0.1 inp
+        st  <- epsilon out
+        out <- if st /= inp
+               then 
         return (...)
 inp  
 
