@@ -25,10 +25,11 @@ Debounce:
     debounce :: Bool -> Signal Bool
     debounce inp = do
         old <- delay 0.1 inp  -- value a moment ago
-        st  <- epsilon out    -- previous value
-        out <- if st /= inp
-               then 
-        return (...)
+        e   <- epsilon out    -- previous value
+        out <- return $ if st /= inp && old == inp
+               then inp
+               else e
+        return $ out
 inp  
 
 RS232 Tx:
