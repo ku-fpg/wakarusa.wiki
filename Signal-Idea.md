@@ -19,7 +19,10 @@ Boolean `and` two signals:
 Debounce:
 
     debounce :: Bool -> Signal Bool
-    debounce inp = inp  
+    debounce inp = do
+        old <- delay 0.1 inp
+        return (...)
+inp  
 
 RS232 Tx:
 
