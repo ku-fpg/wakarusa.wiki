@@ -11,7 +11,7 @@ loop :: R a -> R a
 wait :: Int -> R ()        -- time in ms 
 ````
 
-Example:
+Example: (this is where we start)
 
 ````
 send $ do
@@ -38,7 +38,7 @@ and other `E :: * -> *` operations? (Which)
 notB :: E Bool -> E Bool
 ```
 
-Example:
+Example: (this is where we want to end up)
 
 ````
 send $ do
@@ -49,7 +49,6 @@ send $ do
      wait 100
 ````
 
-
 ##### Rewrites
 
 ````
@@ -58,6 +57,18 @@ eval :: E a -> R a -- Evaluate a remote expression
 ````
 
 Now, primitives can translate between them.
+
+
+Example: (start)
+
+````
+send $ do
+  loop $ do 
+     b <- button 0
+     led 0 b
+     led 1 (not b)
+     wait 100
+````
 
 ###### Normalization:
 
@@ -79,7 +90,9 @@ send $ do
      wait 100
 ````
 
-Now, we push the effects.
+###### Moving Lifts:
+
+Now, we push the lifts.
 
 LHS | RHS | Notes
 ----|-----|-------
