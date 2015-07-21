@@ -79,4 +79,33 @@ send $ do
      wait 100
 ````
 
+Now, we push the effects.
+
+LHS | RHS | Notes
+----|-----|-------
+`lift (not b)` | `notB (liftB b)`
+`lift b`        | `bE`              | if `b <- eval bE`
+
+````
+send $ do
+  loop $ do 
+     bE <- buttonE 0
+     b <- eval bE
+     ledE 0 bE
+     ledE 1 (notB bE)
+     wait 100
+````
+
+Now, we can remove the dead `eval`.
+
+````
+send $ do
+  loop $ do 
+     bE <- buttonE 0
+     ledE 0 bE
+     ledE 1 (notB bE)
+     wait 100
+````
+
+This is a deep embedding.
 
