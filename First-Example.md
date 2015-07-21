@@ -11,6 +11,17 @@ loop :: R a -> R a
 wait :: Int -> R ()        -- time in ms 
 ````
 
+Example:
+
+````
+send $ do
+  loop $ do 
+     b <- button 0
+     led 0 b
+     led 1 (not b)
+     wait 100
+````
+
 Deep
 
 ````
@@ -22,6 +33,22 @@ loop :: R a -> R a
 waitE :: E Int -> R ()        -- time in ms 
 ````
 and other `E :: * -> *` operations? (Which)
+
+```
+notB :: E Bool -> E Bool
+```
+
+Example:
+
+````
+send $ do
+  loop $ do 
+     b <- buttonE 0
+     ledE 0 b
+     ledE 1 (notB b)
+     wait 100
+````
+
 
 ##### Rewrites
 
@@ -36,9 +63,20 @@ Now, primitives can translate between them.
 
 LHS | RHS
 ----|-----
-p`r <- button n i` | `rE <- buttonE n i ; r <- eval rE`
+`r <- button n i` | `rE <- buttonE n i ; r <- eval rE`
 `led n i`         | ledE n (lift i)
 
 
+Example:
+
+````
+send $ do
+  loop $ do 
+     bE <- buttonE 0
+     b <- eval bE
+     ledE 0 (lift b)
+     ledE 1 (lift (not b))
+     wait 100
+````
 
 
