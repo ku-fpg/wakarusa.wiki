@@ -133,13 +133,30 @@ data Event = Up | Down
 data Session = Session [ (Int,Event) ]
 ```
 
-
+Example session
 ```
-> send (Session [(1000,Down),(2000,Up)]) $ loop $ do    
+> send (Session [(300,0,Down),(500,0,Up)]) $ loop $ do    
 >      b <- button 0
-     led 0 b
-     led 1 (not b)
-     wait 100
+>     led 0 b
+>     led 1 (not b)
+>     wait 100
+
+<0> 0:o 1:# 2:o 3:o
+<0>waiting 100
+<100> 0:o 1:# 2:o 3:o
+<100>waiting 100
+<200> 0:o 1:# 2:o 3:o
+<200>waiting 100
+<300>button #0 Down
+<300> 0:# 1:o 2:o 3:o
+<300>waiting 100
+<400> 0:# 1:o 2:o 3:o
+<400>waiting 100
+<500>button #0 Up
+<500> 0:o 1:# 2:o 3:o
+<400>waiting 100
+````
+
 
 
 
