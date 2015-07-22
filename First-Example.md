@@ -130,7 +130,7 @@ Here is a possible simulator API.
 send :: Session -> R a -> IO a
 
 data Event = Up | Down
-data Session = Session [ (Int,Event) ]
+data Session = Session [ (Int,Int,Event) ] -- time of event, button, event
 ```
 
 Example session
