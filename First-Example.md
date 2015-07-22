@@ -122,3 +122,28 @@ send $ do
 
 This is a deep embedding.
 
+#### Simulator API
+
+Here is a possible simulator API.
+
+````
+send :: Session -> R a -> IO a
+
+data Event = Up | Down
+data Session = Session [ (Int,Event) ]
+```
+
+
+```
+> send (Session [(1000,Down),(2000,Up)]) $ loop $ do    
+>      b <- button 0
+     led 0 b
+     led 1 (not b)
+     wait 100
+
+
+
+
+
+
+
