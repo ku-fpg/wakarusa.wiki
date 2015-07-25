@@ -38,7 +38,7 @@ and other `E :: * -> *` operations? (Which)
 notB :: E Bool -> E Bool
 ```
 
-Example: (this is where we want to end up)
+Example: (this is where we want to end up, **because we can completely reify this whole program**)
 
 ````
 send $ do
