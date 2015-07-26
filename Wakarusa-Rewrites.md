@@ -13,7 +13,7 @@ led :: Int -> Bool -> R () -- 4 leds
 
 LHS | RHS | Notes
 ----|-----|-----
-`r <- button n` | `r <- do { rE <- buttonE n ; eval rE}` | expose `E` version of `button`<BR>Note: `n` is not stage-able.
+`r <- button n` | `r <- do { rE <- buttonE n;eval rE}` | expose `E` version of `button`<BR>Note: `n` is not stage-able.
 `led n i`         | ledE n (lift i) | expose `E` version of `led`<BR>and force `lift` on `i`.
 `lift (not b)` | `notB (liftB b)`  | stage `not` into the remote evaluator.
 `lift b`        | `bE`              | if `b <- eval bE`;<BR>implies that `b` is available on the remote site.
