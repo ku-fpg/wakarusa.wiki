@@ -111,6 +111,10 @@ send $ do
 
 Now, we can remove the dead `eval`.
 
+LHS | RHS | Notes
+----|-----|-------
+`b <- eval bE`   | - | if b is never used.
+
 ````
 send $ do
   loop $ do 
