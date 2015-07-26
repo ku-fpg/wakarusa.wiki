@@ -1,0 +1,6 @@
+These are a list of Wakarusa Rewrites
+
+````.haskell
+data E a = ... the expression language ...
+data R a = ... the underlying monad ...
+````
