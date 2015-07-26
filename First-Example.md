@@ -113,7 +113,7 @@ Now, we can remove the dead `eval`.
 
 LHS | RHS | Notes
 ----|-----|-------
-`b <- eval bE`   | - | if `b` is never used.<BR>Implies that `eval`s only effect<BR>is evaluation of the expression `bE`.
+`b <- eval bE`   | - | if `b` is never used.<BR>Implies that `eval`s only effect is<BR>evaluation of the expression `bE`.
 
 ````
 send $ do
