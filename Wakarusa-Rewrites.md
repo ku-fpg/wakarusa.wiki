@@ -18,8 +18,17 @@ LHS | RHS | Notes
 `lift (not b)` | `notB (liftB b)`  | stage `not` into the remote evaluator.
 `lift b`        | `bE`              | if `b <- eval bE`;<BR>implies that `b` is available on the remote site.
 
-
 Notes: We need the monad laws to expose the `rE` intermediate value (or do we?).
+
+````
+R[[ PRIM |] = PRIM
+R[[ m1 >>= k |] = R[[m1]] >>= \ v -> R [[k v]]
+R[[ return () |] = return ()
+
+
+R[[ if e then e1 else e2 }]] = caseB (lift e) R[[e1]] R[[e2]]
+````
+
 
 
 
